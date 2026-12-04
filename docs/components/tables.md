@@ -27,8 +27,9 @@ just aligned columns with grey headings.
   `tbody` so redrawing the list doesn't wipe what was typed in them.
 - Buttons in rows are small (`2px 10px`, `0.85em`). A button that runs a check shows its result in its own label
   and colour ("Passed" green, "Failed" red) until something changes.
-- Editable rows: text inputs inside cells; built-in rows read-only with a grey "built in" note; **Add …** in the
-  section's buttons, before Apply and Reset.
+- Editable rows: text inputs inside cells; built-in rows read-only with a grey "built in" note. **Add …** goes at
+  the top of the list, in the header row's last cell (over the row buttons, small like them), and new rows appear
+  just under it; Apply and Reset stay in the section's buttons below.
 - When the table is read-only because of another choice (using Unraid's settings), dim it (`opacity: 0.55`) and
   say why under it.
 

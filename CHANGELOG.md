@@ -5,6 +5,8 @@ plugin that copied the old version.
 
 ## 2026-12-04
 
+- Tables: **Add …** at the top of the list, in the header row, not with Apply and Reset.
+
 - Menus: red item with an info icon for actions that won't do what people may expect; info icon for side effects.
 
 - Menus: an on/off state is one item (Disable / Enable) labelled with what it does now.
