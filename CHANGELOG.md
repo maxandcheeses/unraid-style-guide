@@ -5,6 +5,10 @@ plugin that copied the old version.
 
 ## 2026-12-04
 
+- Menus: red item with an info icon for actions that won't do what people may expect; info icon for side effects.
+
+- Menus: an on/off state is one item (Disable / Enable) labelled with what it does now.
+
 - Reordering: table rows (the user's own entries) by grip, saved with the section's Apply.
 
 - Dropdowns: no tool entries among real choices; an "Add …" shortcut after a divider for lists managed elsewhere

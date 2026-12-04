@@ -31,6 +31,13 @@ ui.longPress(list, '[data-path]', openRowMenu);                      // touch: p
   highlights the row it's for (`mp-menu-on`) while open.
 - Placement: a kebab menu right-aligns under its button and flips above it near the bottom of the window; a
   right-click menu opens at the pointer and flips to stay on screen.
+- An on/off state is one item whose label says what choosing it does now: **Disable** while on, **Enable** while
+  off (`fa-pause` / `fa-play`), never both. It changes only that one setting, keeps any open editor in step, and is
+  greyed (with the reason) when turning on would be refused.
+- An item that works but won't do what people may expect (enabling a job that still can't run): keep it enabled,
+  colour it red, and put an info icon at the right end (`fa-info-circle`, pushed right with `margin-left: auto`) with
+  the explanation as the item's tooltip. Use the same icon, uncoloured, on an item with a side effect worth knowing
+  (disabling a broken job also silences its error notifications).
 - Keyboard: the first enabled item is focused on open; Up and Down move (wrapping); Esc or Tab closes.
 - Closes on: choosing an item, a pointer press outside, scrolling, resizing, the window losing focus. Clicking the
   kebab again closes it.
