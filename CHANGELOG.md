@@ -5,6 +5,11 @@ plugin that copied the old version.
 
 ## 2026-12-04
 
+- Reordering: table rows (the user's own entries) by grip, saved with the section's Apply.
+
+- Dropdowns: no tool entries among real choices; an "Add …" shortcut after a divider for lists managed elsewhere
+  on the page.
+
 - Folder pickers: `mp-pathbox` is `position: relative`, so the tree opens under its box in a table cell too; in a
   scrolling box it opens in the flow. Buttons that need the folder stay disabled until one is chosen.
 - Tables: `mp-tool` sets a catch-all or tool row apart at the bottom with a dashed line.

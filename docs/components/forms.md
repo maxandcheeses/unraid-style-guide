@@ -16,8 +16,13 @@ spacing.
   a text box beside it only while it is chosen:
   `<span class="mp-row"><select>…<option value="custom">Custom (cron)</option></select><input type="text" style="display:none"></span>`.
 - A long list of choices: order it so it can be scanned (generic ones first, then named ones A-Z), and make the
-  default for a new item the first option rather than one buried in the middle. A catch-all choice ("Any of the
-  above") goes last, after a disabled divider option: `<option disabled>──────────</option>`.
+  default for a new item the first option rather than one buried in the middle. Leave out entries that are tools
+  rather than real choices (a "test them all" entry), but keep showing one an existing item already uses.
+- When the choices are a list the user manages elsewhere on the page, end the dropdown with a shortcut after a
+  disabled divider: `<option disabled>──────────</option><option value="" data-add="1">Add a format...</option>`.
+  Choosing it puts the old value back, opens the settings section, starts a new row and focuses it; once applied,
+  the editor picks the new entry and scrolls back to it. Mark the shortcut with a `data-` attribute, not a magic
+  value: a NUL character in an HTML attribute becomes U+FFFD when parsed, so it never matches.
 - Yes / No dropdowns rather than lone checkboxes for on/off settings in a settings section: they line up with the
   other dropdowns.
 
