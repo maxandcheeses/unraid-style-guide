@@ -24,6 +24,12 @@ Words are most of the interface. Write for someone who knows their server but no
 Under the field, lowercase start, no full stop at the end, one line if possible. Give the consequence, a default, an
 example or a limit: "0 = no protection", "up to 80 characters; not \" \\ \` or $", "how often it runs on its own".
 
+## Section intros
+
+One or two sentences: what the section is for and what it affects. Reference material (format codes, syntax,
+examples) goes in help text under the field it's about, not in the intro, so the intro stays readable and the
+reference sits where people use it.
+
 ## Errors
 
 - Say what is wrong and how to fix it: "Choose a folder inside a disk or pool: /mnt/&lt;disk or pool&gt;/&lt;folder&gt;".

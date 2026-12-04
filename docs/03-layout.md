@@ -44,8 +44,8 @@ better across the page.
 
 - A section is a bold heading with a line above it. `mp-head` makes it a flex row: the title grows, an optional
   action button (Clear log, Add item) sits on the right.
-- Every section has an intro (`mp-intro`): one short sentence, grey, at most 60em wide. Say what the settings
-  affect, not how.
+- Every section has an intro (`mp-intro`): one or two short sentences, grey, at most 60em wide, left-aligned. Say
+  what the settings affect, not how; put reference detail (codes, syntax) in help text under its field.
 - Inside an editor, sections have no line above the first one and a lighter line between them.
 
 ## Folding a block away

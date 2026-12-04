@@ -15,6 +15,9 @@ spacing.
 - Options are full phrases ("Every 15 minutes"). Put a "Custom (…)" option last when free input is allowed, and show
   a text box beside it only while it is chosen:
   `<span class="mp-row"><select>…<option value="custom">Custom (cron)</option></select><input type="text" style="display:none"></span>`.
+- A long list of choices: order it so it can be scanned (generic ones first, then named ones A-Z), and make the
+  default for a new item the first option rather than one buried in the middle. A catch-all choice ("Any of the
+  above") goes last, after a disabled divider option: `<option disabled>──────────</option>`.
 - Yes / No dropdowns rather than lone checkboxes for on/off settings in a settings section: they line up with the
   other dropdowns.
 
@@ -68,8 +71,14 @@ if (window.jQuery && jQuery.fn.fileTreeAttach) jQuery(input).fileTreeAttach();
 ```
 
 - Load `/webGui/styles/jquery.filetree.css` and `/webGui/javascript/jquery.filetree.js` with `autov` ([page setup](../01-page-setup.md)).
-- The `div.mp-pathbox` wrapper matters: the tree is positioned where it falls, and a block wrapper puts it under the
-  box. The kit sizes it (340px, scrolls after 300px) and gives it a shadow.
+- The `div.mp-pathbox` wrapper matters: the tree is absolutely positioned, so the wrapper is a block with
+  `position: relative` and the tree opens right under the box wherever it is (in a `dl` row, or in a table cell,
+  where it otherwise lands at the left edge of the page). The kit sizes it (340px, scrolls after 300px) and gives
+  it a shadow.
+- Inside a scrolling box (`mp-scrollx` around a table) an absolute tree is clipped: give it `position: static`
+  there, so it opens in the flow and pushes the rows below down.
+- Buttons that act on the chosen folder (Test) are disabled until there is one, with a `title` saying so, rather
+  than failing with a dialog when clicked.
 - The picker sets the value with jQuery's `.change()`, which plain `addEventListener('change')` doesn't see. Listen
   with jQuery too (`ui.dirtyForm` does).
 - Help under it confirms what was chosen ("free space is measured on pool").
