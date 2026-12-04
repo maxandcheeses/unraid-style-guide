@@ -1,0 +1,32 @@
+/* An APPROXIMATION of Unraid's own webGUI theme (6.12 / 7.x, "white" and "black"), only so examples/preview.html looks
+ * close to the real thing in a plain browser. It is not part of a plugin and never ships. Always check the real page
+ * on a server before calling a change done: docs/09-checklist.md. Measured from the real page: the <dl> grid gives
+ * <dt> 35% and right-aligns it; buttons are orange-outlined, uppercase, letter-spaced; text inputs and selects are
+ * underlined, not boxed. */
+:root { --background-color: #f2f2f2; --text: #1c1b1b; --accent: #e22828; --orange: #ff8c2f; --line: #c7c7c7; }
+html[data-theme=black] { --background-color: #1c1b1b; --text: #f2f2f2; --line: #555; }
+body { margin: 0; background: var(--background-color); color: var(--text); font: 14px/1.5 clear-sans, "Clear Sans", -apple-system, "Segoe UI", Roboto, sans-serif; }
+.shim-bar { background: #1c1b1b; color: #f2f2f2; padding: 10px 24px; letter-spacing: 0.1em; font-size: 13px; text-transform: uppercase; display: flex; gap: 24px; align-items: center; }
+.shim-bar b { color: var(--orange); }
+.shim-bar .shim-grow { flex: 1; }
+.shim-bar button { background: none; color: inherit; border: 1px solid #666; border-radius: 3px; padding: 3px 10px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.shim-title { margin: 16px 24px 0; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.shim-page { padding: 8px 24px 40px; }
+a { color: #486dba; }
+dl { display: grid; grid-template-columns: 35% 1fr; column-gap: 1.25rem; align-items: start; margin: 0; }
+dt { text-align: right; font-weight: normal; padding-top: 6px; }
+dd { margin: 0; display: flex; flex-wrap: wrap; flex-direction: column; align-items: flex-start; padding: 4px 0; }
+input[type=text], input[type=number], input[type=password], textarea, select {
+  font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  padding: 4px 6px; min-width: 6rem; width: 20rem; max-width: 100%; box-sizing: border-box; outline: none; }
+input:focus, select:focus, textarea:focus { border-bottom-color: var(--orange); }
+textarea { border: 1px solid var(--line); }
+select { appearance: none; -webkit-appearance: none; background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='5'><path d='M0 0h8L4 5z' fill='%23888'/></svg>") no-repeat right 4px center; }
+select option { color: #1c1b1b; background: #fff; }
+input[type=button], input[type=submit], button {
+  font: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--orange); background: transparent;
+  border: 1px solid var(--orange); border-radius: 4px; padding: 6px 14px; min-width: 6rem; margin: 6px 10px 6px 0; cursor: pointer; }
+input[type=button]:hover:not(:disabled), button:hover:not(:disabled) { background: var(--orange); color: #fff; }
+input[type=button]:disabled, button:disabled { color: #999; border-color: #bbb; cursor: default; }
+input[type=checkbox], input[type=radio] { accent-color: #3c8dbc; }
+code { font-family: monospace; }

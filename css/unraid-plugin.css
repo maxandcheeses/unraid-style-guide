@@ -1,0 +1,201 @@
+/* Unraid plugin stylesheet: the shared look for plugin pages under Settings (cards, settings sections, the job editor,
+ * menus, dialogs, tooltips, status pills and bars).
+ *
+ * Copy it into your plugin's .page inside <style>...</style>, then rename the two placeholders everywhere:
+ *   #my-plugin  ->  #<your-plugin-name>      the page's root element id (every rule is scoped under it)
+ *   .mp-        ->  .<two-letter prefix>-    the class prefix (e.g. .fr- for footage-retention)
+ *   sed -e 's/#my-plugin/#your-plugin/g' -e 's/\.mp-/.yp-/g' -e 's/"mp-/"yp-/g'
+ *
+ * Rules (docs/02-tokens.md): no theme colours of our own for text or backgrounds. Neutral greys are rgba(128,128,128,a),
+ * so the same rule works on the white, black, azure and gray themes. Accents come from the small palette below.
+ * Every dropdown gets 22px of right padding (Unraid draws the arrow over the text otherwise).
+ */
+
+/* ------------------------------------------------------------------ page */
+/* On a very wide screen the page stops growing and stays centred. Fixed layers (dialogs, menus) are unaffected. */
+#my-plugin { max-width: 1500px; margin-left: auto; margin-right: auto; }
+#my-plugin dl { margin: 0.4em 0; }
+#my-plugin dl > dd { min-width: 0; }   /* a wide field wraps instead of pushing past the page */
+
+/* ------------------------------------------------------------------ sections and text */
+#my-plugin .mp-section { margin-top: 1.5em; padding-top: 0.5em; border-top: 1px solid rgba(128,128,128,0.3); font-weight: bold; }
+#my-plugin .mp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 2em; }
+#my-plugin .mp-head .mp-grow { flex: 1; }
+#my-plugin .mp-head input[type=button] { margin: 0; font-weight: normal; }
+/* A heading that folds a block away (Settings), remembered in localStorage. */
+#my-plugin .mp-coll { cursor: pointer; user-select: none; }
+#my-plugin .mp-coll .mp-chev { display: inline-block; width: 1em; font-size: 0.85em; transition: transform 0.15s; }
+#my-plugin .mp-coll[aria-expanded="true"] .mp-chev { transform: rotate(90deg); }
+#my-plugin .mp-setbody > .mp-section:first-child { border-top: 0; margin-top: 0.4em; }
+#my-plugin .mp-intro { margin: 0.4em 0 0.8em; color: #888; font-size: 0.9em; max-width: 60em; }
+#my-plugin .mp-sub { color: #888; font-size: 0.9em; }
+#my-plugin .mp-label { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; color: #888; margin-bottom: 4px; }
+#my-plugin .mp-path { font-family: monospace; font-size: 0.95em; }
+#my-plugin .mp-ok { color: #3c3; } #my-plugin .mp-warn { color: #e0a000; } #my-plugin .mp-bad { color: #e05d44; }
+#my-plugin div.mp-warn { margin: 0 0 0.8em; padding: 8px 12px; border-left: 3px solid #e0a000; background: rgba(224,160,0,0.1); }
+#my-plugin pre { white-space: pre-wrap; font-family: monospace; font-size: 0.9em; max-height: 26em; overflow: auto;
+                 background: rgba(128,128,128,0.08); padding: 0.6em; border-radius: 4px; margin: 0.4em 0; }
+
+/* ------------------------------------------------------------------ form rows (Unraid's dl grid: label | field) */
+#my-plugin dd .mp-help { display: block; color: #888; font-size: 0.9em; margin: 3px 0 0; }
+#my-plugin dd .mp-help:empty { display: none; }
+#my-plugin dd .mp-ferr { display: block; color: #e05d44; font-size: 0.9em; margin: 3px 0 0; }
+#my-plugin .mp-invalid { border-color: #e05d44 !important; box-shadow: 0 1px 0 #e05d44 !important; }
+#my-plugin input.mp-wide, #my-plugin textarea.mp-wide { width: 340px; max-width: 100%; }
+#my-plugin select { width: auto; min-width: 0; align-self: flex-start; }
+#my-plugin select:not([multiple]) { padding-right: 22px !important; }   /* room for Unraid's arrow */
+#my-plugin .mp-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#my-plugin .mp-row input, #my-plugin .mp-row select { margin: 0; width: auto; }
+#my-plugin .mp-row input[type=number] { width: 7em; }
+#my-plugin .mp-row label { margin: 0; }
+#my-plugin .mp-checks { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; margin-right: 1em; }
+#my-plugin .mp-checks label { margin: 0; display: inline-flex; align-items: center; gap: 4px; }
+#my-plugin .mp-radios { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin: 0.4em 0; }
+#my-plugin .mp-radios label { margin: 0; display: inline-flex; align-items: center; gap: 5px; }
+#my-plugin .mp-useglobal { display: block; margin: 0 0 4px; }   /* "Use the global ..." above the fields it locks */
+#my-plugin .mp-off { opacity: 0.4; }
+#my-plugin details.mp-adv { margin: 0.8em 0 0.4em; }
+#my-plugin details.mp-adv > summary { cursor: pointer; font-weight: bold; padding: 4px 0; }
+/* Unraid's folder picker (jquery.filetree) is positioned where it falls: a block wrapper puts it under the box. */
+#my-plugin .mp-pathbox { display: block; }
+#my-plugin .mp-pathbox .fileTree { width: 340px; max-width: 90vw; max-height: 300px; overflow-y: auto; box-sizing: border-box;
+                                   box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+
+/* ------------------------------------------------------------------ buttons */
+#my-plugin .mp-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#my-plugin .mp-buttons input[type=button] { width: auto; min-width: 8em; margin: 0; }
+#my-plugin .mp-nbtns input { margin: 0 8px 0 0; }   /* a settings section's Apply / Reset */
+#my-plugin .mp-link { background: none; border: 0; padding: 0; margin: 0; min-width: 0; color: #3c8dbc; cursor: pointer;
+                      font: inherit; letter-spacing: 0; text-transform: none; box-shadow: none; text-decoration: underline; }
+/* Icon button: no border, a grey hover. */
+#my-plugin .mp-ib { display: inline-flex; align-items: center; justify-content: center; gap: 3px; box-sizing: border-box; height: 32px; min-width: 32px;
+                    margin: 0; padding: 0 7px; border: 0; border-radius: 4px; background: none; color: inherit; box-shadow: none;
+                    font: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; cursor: pointer; opacity: 0.85; }
+#my-plugin .mp-ib:hover:not(:disabled) { background: rgba(128,128,128,0.18); opacity: 1; }
+#my-plugin .mp-ib:disabled { opacity: 0.3; cursor: default; }
+#my-plugin .mp-ib.mp-on { color: #e0a000; opacity: 1; }
+#my-plugin .mp-ib.mp-danger:hover:not(:disabled) { color: #e05d44; }
+
+/* ------------------------------------------------------------------ cards */
+#my-plugin .mp-card { border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; margin: 0 0 12px; }
+#my-plugin .mp-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px;
+                           border-bottom: 1px solid rgba(128,128,128,0.2); background: rgba(128,128,128,0.06); border-radius: 6px 6px 0 0; }
+#my-plugin .mp-card-title { flex: 1; min-width: 10em; display: flex; align-items: center; gap: 8px; font-size: 1.05em; }
+#my-plugin .mp-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+#my-plugin .mp-actions input[type=button] { margin: 0; min-width: 0; padding: 4px 12px; }
+#my-plugin .mp-kebab { margin: 0; min-width: 0; padding: 4px 8px; border: 0; background: none; box-shadow: none; color: inherit;
+                       font-size: 1.1em; line-height: 1; cursor: pointer; border-radius: 4px; }
+#my-plugin .mp-kebab:hover, #my-plugin .mp-kebab:focus { background: rgba(128,128,128,0.18); outline: none; }
+#my-plugin .mp-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+#my-plugin .mp-cell { padding: 8px 12px; min-width: 0; overflow-wrap: anywhere; }
+#my-plugin .mp-cell + .mp-cell { border-left: 1px solid rgba(128,128,128,0.15); }
+#my-plugin .mp-cell > div { margin: 1px 0; }
+#my-plugin .mp-problem { padding: 6px 12px; border-top: 1px solid rgba(128,128,128,0.15); }
+/* Drag to reorder, by the grip. */
+#my-plugin .mp-grip { cursor: grab; color: #888; padding: 2px 4px; margin: -2px 0 -2px -4px; border-radius: 3px; touch-action: none; }
+#my-plugin .mp-grip:hover, #my-plugin .mp-grip:focus { color: inherit; background: rgba(128,128,128,0.18); outline: none; }
+#my-plugin .mp-grip.mp-hidden { visibility: hidden; }
+#my-plugin .mp-card.mp-dragging { position: relative; z-index: 5; box-shadow: 0 8px 28px rgba(0,0,0,0.35); opacity: 0.95; }
+#my-plugin .mp-card.mp-dragging .mp-grip { cursor: grabbing; }
+@media (max-width: 1100px) {
+  #my-plugin .mp-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #my-plugin .mp-cell:nth-child(3) { border-left: 0; }
+  #my-plugin .mp-cell:nth-child(n+3) { border-top: 1px solid rgba(128,128,128,0.15); }
+}
+@media (max-width: 640px) {
+  #my-plugin .mp-grid { grid-template-columns: minmax(0,1fr); }
+  #my-plugin .mp-cell + .mp-cell { border-left: 0; border-top: 1px solid rgba(128,128,128,0.15); }
+}
+
+/* ------------------------------------------------------------------ status */
+#my-plugin .mp-pill { font-size: 0.75em; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; font-weight: normal; white-space: nowrap; }
+#my-plugin .mp-bar { position: relative; height: 8px; margin: 4px 0 2px; border-radius: 4px; background: rgba(128,128,128,0.25); overflow: hidden; }
+#my-plugin .mp-bar > div { height: 100%; background: #3c9; transition: width 0.5s; }
+#my-plugin .mp-bar > div.mp-near { background: #e0a000; }
+#my-plugin .mp-bar > div.mp-over { background: #e05d44; }
+#my-plugin .mp-bar > span { position: absolute; top: 0; bottom: 0; width: 2px; background: currentColor; opacity: 0.7; }   /* a threshold mark */
+
+/* ------------------------------------------------------------------ editor (attached under the card it edits) */
+#my-plugin .mp-editor { display: none; border: 1px solid rgba(128,128,128,0.3); border-radius: 6px; padding: 0 12px 8px; margin: 8px 0 12px; }
+#my-plugin .mp-editor .mp-section { border-top: 0; margin-top: 0.8em; }
+#my-plugin .mp-editor .mp-section ~ .mp-section { border-top: 1px solid rgba(128,128,128,0.2); }
+#my-plugin .mp-card.mp-editing { scroll-margin-top: 90px; margin-bottom: 0; border-color: #e68a00; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+#my-plugin .mp-editor.mp-attached { margin-top: 0; border-color: #e68a00; border-top: 1px dashed rgba(128,128,128,0.35);
+                                    border-top-left-radius: 0; border-top-right-radius: 0; background: rgba(128,128,128,0.03); }
+
+/* ------------------------------------------------------------------ compact tables (inside a field column) */
+#my-plugin .mp-table { width: auto; border-collapse: collapse; margin: 0.4em 0; }
+#my-plugin .mp-table th, #my-plugin .mp-table td { padding: 3px 14px 3px 0; text-align: left; font-weight: normal; border: 0; background: none; vertical-align: middle; }
+#my-plugin .mp-table th { color: #888; font-size: 0.9em; }
+#my-plugin .mp-table td.mp-c, #my-plugin .mp-table th.mp-c { text-align: center; }
+#my-plugin .mp-table input[type=button] { margin: 0; padding: 2px 10px; min-width: 0; font-size: 0.85em; }
+#my-plugin .mp-table input[type=text] { margin: 0; }
+#my-plugin .mp-scrollx { min-width: 0; max-width: 100%; overflow-x: auto; }
+
+/* ------------------------------------------------------------------ tooltip (the page's own: the browser's is slow) */
+#my-plugin .mp-tipbox { position: fixed; z-index: 9005; max-width: 380px; padding: 8px 10px; border-radius: 4px; display: none;
+                        background: #222; color: #eee; font-size: 12px; font-weight: normal; line-height: 1.45; white-space: pre-line;
+                        box-shadow: 0 4px 16px rgba(0,0,0,0.4); pointer-events: none; text-align: left; }
+#my-plugin [data-tip] { cursor: help; text-decoration: underline dotted rgba(128,128,128,0.6); text-underline-offset: 3px; }
+#my-plugin button[data-tip], #my-plugin .mp-menu [data-tip] { text-decoration: none; }
+
+/* ------------------------------------------------------------------ menus (kebab and right-click) */
+#my-plugin .mp-menu { position: fixed; z-index: 9004; min-width: 190px; padding: 4px 0; border-radius: 5px; display: none;
+                      background: var(--background-color, #f2f2f2); border: 1px solid rgba(128,128,128,0.35); box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+#my-plugin .mp-menu.open { display: block; }
+#my-plugin .mp-menu button { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; margin: 0; padding: 6px 14px;
+                             min-width: 0; border: 0; border-radius: 0; background: none; color: inherit; box-shadow: none; text-align: left;
+                             font: inherit; font-size: 0.95em; letter-spacing: 0; text-transform: none; cursor: pointer; white-space: nowrap; }
+#my-plugin .mp-menu button i { width: 1.1em; text-align: center; opacity: 0.8; }
+#my-plugin .mp-menu button:hover:not(.mp-off):not([disabled]),
+#my-plugin .mp-menu button:focus:not(.mp-off):not([disabled]) { background: rgba(128,128,128,0.18); outline: none; }
+#my-plugin .mp-menu button.mp-off, #my-plugin .mp-menu button[disabled] { opacity: 0.4; cursor: default; }
+#my-plugin .mp-menu button.mp-danger:hover:not(.mp-off):not([disabled]),
+#my-plugin .mp-menu button.mp-danger:focus:not(.mp-off):not([disabled]) { color: #e05d44; }
+#my-plugin .mp-menu .mp-menu-head { padding: 4px 14px 6px; font-size: 0.85em; color: #888; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#my-plugin .mp-menu hr { margin: 4px 0; border: 0; border-top: 1px solid rgba(128,128,128,0.25); }
+
+/* ------------------------------------------------------------------ dialogs */
+#my-plugin .mp-modal { position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; }
+#my-plugin .mp-modal.open { display: flex; }
+#my-plugin .mp-dialog { width: min(1000px, 94vw); max-height: 88vh; display: flex; flex-direction: column; border-radius: 6px;
+                        box-shadow: 0 10px 40px rgba(0,0,0,0.5); border: 1px solid rgba(128,128,128,0.35); background: var(--background-color, #f2f2f2); }
+#my-plugin .mp-dlg-head { display: flex; align-items: center; gap: 1em; padding: 12px 16px; border-bottom: 1px solid rgba(128,128,128,0.3); }
+#my-plugin .mp-dlg-head h3 { margin: 0; font-size: 1.15em; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#my-plugin .mp-dlg-x { cursor: pointer; font-size: 1.4em; opacity: 0.7; background: none; border: 0; color: inherit; padding: 0 4px; min-width: 0; margin: 0; box-shadow: none; }
+#my-plugin .mp-dlg-x:hover { opacity: 1; }
+#my-plugin .mp-dlg-tools { padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; border-bottom: 1px solid rgba(128,128,128,0.2); }
+#my-plugin .mp-dlg-tools input[type=button] { margin: 0; padding: 4px 10px; min-width: 0; }
+#my-plugin .mp-dlg-tools select { margin: 0; padding: 3px 22px 3px 6px; }
+#my-plugin .mp-dlg-body { overflow: auto; padding: 6px 16px; flex: 1; min-height: 14em; }
+#my-plugin .mp-dlg-foot { padding: 10px 16px; border-top: 1px solid rgba(128,128,128,0.3); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#my-plugin .mp-dlg-foot .mp-grow { flex: 1; min-width: 14em; }
+#my-plugin .mp-dlg-foot input[type=button] { margin: 0; }
+
+/* ------------------------------------------------------------------ tree / list rows (a dialog's body) */
+#my-plugin ul.mp-tree { list-style: none; margin: 0; padding-left: 1.4em; }
+#my-plugin .mp-dlg-body > ul.mp-tree { padding-left: 0; }
+#my-plugin ul.mp-tree li { margin: 0; }
+#my-plugin .mp-node { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: 3px; white-space: nowrap; }
+#my-plugin .mp-node:hover { background: rgba(128,128,128,0.12); }
+#my-plugin .mp-node input[type=checkbox] { margin: 0; flex-shrink: 0; }
+#my-plugin .mp-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#my-plugin .mp-meta { color: #888; font-size: 0.88em; margin-left: auto; padding-left: 1.5em; flex-shrink: 0; }
+#my-plugin .mp-num { display: inline-block; min-width: 6em; text-align: right; font-variant-numeric: tabular-nums; }
+#my-plugin .mp-icon.fa-folder, #my-plugin .mp-icon.fa-folder-open { color: #e0a000; }
+#my-plugin .mp-node.mp-menu-on { background: rgba(60,141,188,0.18); }   /* the row a menu is open for */
+
+/* ------------------------------------------------------------------ phones and touch */
+@media (max-width: 640px) {
+  #my-plugin .mp-dialog { width: 100vw; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; border: 0; }
+  #my-plugin .mp-dlg-head { padding: 10px 12px; }
+  #my-plugin .mp-dlg-tools { padding: 6px 12px; gap: 6px 8px; }
+  #my-plugin .mp-dlg-body { padding: 4px 8px; }
+  #my-plugin .mp-dlg-foot { padding: 8px 12px; }
+  #my-plugin .mp-dlg-foot .mp-grow { flex-basis: 100%; min-width: 0; }
+  #my-plugin .mp-dlg-foot > input[type=button] { flex: 1 1 40%; padding: 6px 4px; font-size: 0.8em; }
+}
+/* No hover on touch screens: what hover reveals is always shown, and menu rows are bigger to tap. */
+@media (hover: none) {
+  #my-plugin .mp-menu button { padding: 10px 16px; }
+}
